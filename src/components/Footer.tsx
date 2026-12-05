@@ -11,6 +11,7 @@ import {
 import { Language } from '../types';
 import { COMPANY_DETAILS } from '../data/companyData';
 import { UI_COPY } from '../utils/uiCopy';
+import { getPathForView, getRepoBasePath } from '../utils/portalHelpers';
 
 interface FooterProps {
   language: Language;
@@ -27,6 +28,27 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   const copy = UI_COPY[language].footer;
   const currentYear = new Date().getFullYear();
+
+  const basePrefix =
+    typeof window !== 'undefined'
+      ? getRepoBasePath(window.location.pathname, window.location.hostname)
+      : '';
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+
+  const buildHref = (view: string, sectorSlug?: string) =>
+    getPathForView(view, sectorSlug, hostname, basePrefix);
+
+  const handleSpaNav = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    view: string,
+    sectorSlug?: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(view, sectorSlug);
+  };
 
   return (
     <footer
@@ -84,64 +106,74 @@ export const Footer: React.FC<FooterProps> = ({
             </h5>
             <ul className="space-y-2 text-slate-300">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sectors')}
+                <a
+                  href={buildHref('sectors')}
+                  onClick={(e) => handleSpaNav(e, 'sectors')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.allSectors}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sector-detail', 'tech')}
+                <a
+                  href={buildHref('sector-detail', 'tech')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'tech')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>JIGSY Tech</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sector-detail', 'consult')}
+                <a
+                  href={buildHref('sector-detail', 'consult')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'consult')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>JIGSY Consult</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sector-detail', 'rd')}
+                <a
+                  href={buildHref('sector-detail', 'rd')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'rd')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>JIGSY R&amp;D</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sector-detail', 'digitech')}
+                <a
+                  href={buildHref('sector-detail', 'digitech')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'digitech')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>JIGSY DigiTech</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sector-detail', 'edutech')}
+                <a
+                  href={buildHref('sector-detail', 'edutech')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'edutech')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>JIGSY EduTech</span>
-                </button>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={buildHref('sector-detail', 'youth')}
+                  onClick={(e) => handleSpaNav(e, 'sector-detail', 'youth')}
+                  className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
+                >
+                  <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                  <span>JIGSY Youth</span>
+                </a>
               </li>
               <li>
                 <a
@@ -151,7 +183,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-amber-300 text-amber-400 flex items-center gap-1.5 transition-colors font-semibold"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>JIGSY Youth (youth.jigsy.in)</span>
+                  <span>youth.jigsy.in</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </li>
@@ -165,64 +197,64 @@ export const Footer: React.FC<FooterProps> = ({
             </h5>
             <ul className="space-y-2 text-slate-300">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about-company')}
+                <a
+                  href={buildHref('about-company')}
+                  onClick={(e) => handleSpaNav(e, 'about-company')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.aboutCompany}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about-founder')}
+                <a
+                  href={buildHref('about-founder')}
+                  onClick={(e) => handleSpaNav(e, 'about-founder')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.founder}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about-directors')}
+                <a
+                  href={buildHref('about-directors')}
+                  onClick={(e) => handleSpaNav(e, 'about-directors')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.directors}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('how-to-engage')}
+                <a
+                  href={buildHref('how-to-engage')}
+                  onClick={(e) => handleSpaNav(e, 'how-to-engage')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.howToEngage}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('careers')}
+                <a
+                  href={buildHref('careers')}
+                  onClick={(e) => handleSpaNav(e, 'careers')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.careers}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                <a
+                  href={buildHref('contact')}
+                  onClick={(e) => handleSpaNav(e, 'contact')}
                   className="hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer text-left"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   <span>{copy.contactUs}</span>
-                </button>
+                </a>
               </li>
             </ul>
           </div>

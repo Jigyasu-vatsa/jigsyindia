@@ -18,6 +18,7 @@ import {
 import { Language } from '../types';
 import { COMPANY_DETAILS, SECTORS } from '../data/companyData';
 import { UI_COPY } from '../utils/uiCopy';
+import { getPathForView, getRepoBasePath } from '../utils/portalHelpers';
 import { CorporateHeaderBanner } from './CorporateHeaderBanner';
 
 interface NavbarProps {
@@ -52,6 +53,29 @@ export const Navbar: React.FC<NavbarProps> = ({
     currentView === 'about-directors' ||
     currentView === 'how-to-engage';
 
+  const basePrefix =
+    typeof window !== 'undefined'
+      ? getRepoBasePath(window.location.pathname, window.location.hostname)
+      : '';
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+
+  const buildHref = (view: string, sectorSlug?: string) =>
+    getPathForView(view, sectorSlug, hostname, basePrefix);
+
+  const handleSpaNav = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    view: string,
+    sectorSlug?: string,
+    afterNav?: () => void
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(view, sectorSlug);
+    afterNav?.();
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
       {/* 1. Corporate Announcement Marquee */}
@@ -81,13 +105,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center justify-between h-12 gap-2">
             {/* Left of Nav: Brand Title + Language Selector + Theme Toggle */}
             <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                className="font-black text-white text-base md:text-lg tracking-wider brand-font cursor-pointer hover:text-amber-400 transition-colors select-none whitespace-nowrap shrink-0 bg-transparent border-0 p-0"
+              <a
+                href={buildHref('home')}
+                onClick={(e) => handleSpaNav(e, 'home')}
+                className="font-black text-white text-base md:text-lg tracking-wider brand-font cursor-pointer hover:text-amber-400 transition-colors select-none whitespace-nowrap shrink-0"
               >
                 {COMPANY_DETAILS.shortName}
-              </button>
+              </a>
 
               {/* Language Switcher — Gapless hover bridge prevents flicker */}
               <div
@@ -166,11 +190,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {/* Right of Nav: Clean Corporate Links (NO Employee Verification) */}
+            {/* Right of Nav: Clean Corporate Links (Crawlable <a href> with instant SPA routing) */}
             <div className="hidden lg:flex items-center space-x-1 font-semibold text-xs text-slate-200">
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
+              <a
+                href={buildHref('home')}
+                onClick={(e) => handleSpaNav(e, 'home')}
                 className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
                   currentView === 'home'
                     ? 'bg-blue-600 text-white shadow-sm'
@@ -178,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 {nav.home}
-              </button>
+              </a>
 
               {/* Sectors & Services Dropdown (Sector Names strictly untranslated) */}
               <div
@@ -186,9 +210,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onMouseEnter={() => setIsSectorsOpen(true)}
                 onMouseLeave={() => setIsSectorsOpen(false)}
               >
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sectors')}
+                <a
+                  href={buildHref('sectors')}
+                  onClick={(e) => handleSpaNav(e, 'sectors')}
                   className={`px-3 py-1.5 rounded-md flex items-center gap-1 transition-colors cursor-pointer ${
                     currentView === 'sectors' || currentView === 'sector-detail'
                       ? 'bg-blue-600 text-white shadow-sm'
@@ -198,37 +222,37 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <LayoutGrid className="w-3.5 h-3.5" />
                   <span>{nav.sectorsServices}</span>
                   <ChevronDown className="w-3 h-3 text-slate-400" />
-                </button>
-                {isSectorsOpen && (
-                  <div className="absolute left-0 top-full pt-1.5 z-50">
-                    <div className="w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-2 animate-fadeIn text-slate-200">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onNavigate('sectors');
-                          setIsSectorsOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-1.5 text-xs font-bold text-amber-400 hover:bg-slate-800 border-b border-slate-800 cursor-pointer"
+                </a>
+                <div
+                  className={`absolute left-0 top-full pt-1.5 z-50 transition-opacity duration-150 ${
+                    isSectorsOpen
+                      ? 'opacity-100 pointer-events-auto visible'
+                      : 'opacity-0 pointer-events-none invisible'
+                  }`}
+                >
+                  <div className="w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-2 text-slate-200">
+                    <a
+                      href={buildHref('sectors')}
+                      onClick={(e) => handleSpaNav(e, 'sectors', undefined, () => setIsSectorsOpen(false))}
+                      className="block w-full text-left px-3 py-1.5 text-xs font-bold text-amber-400 hover:bg-slate-800 border-b border-slate-800 cursor-pointer"
+                    >
+                      {nav.allSectorsOverview} →
+                    </a>
+                    {SECTORS.map((s) => (
+                      <a
+                        key={s.id}
+                        href={buildHref('sector-detail', s.slug)}
+                        onClick={(e) =>
+                          handleSpaNav(e, 'sector-detail', s.slug, () => setIsSectorsOpen(false))
+                        }
+                        className="w-full text-left px-3 py-1.5 text-xs hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer"
                       >
-                        {nav.allSectorsOverview} →
-                      </button>
-                      {SECTORS.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => {
-                            onNavigate('sector-detail', s.slug);
-                            setIsSectorsOpen(false);
-                          }}
-                          className="w-full text-left px-3 py-1.5 text-xs hover:bg-slate-800 flex items-center justify-between text-slate-200 cursor-pointer"
-                        >
-                          <span className="font-medium">{s.name}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">{s.slug}</span>
-                        </button>
-                      ))}
-                    </div>
+                        <span className="font-medium">{s.name}</span>
+                        <span className="text-[10px] text-slate-400 font-mono">{s.slug}</span>
+                      </a>
+                    ))}
                   </div>
-                )}
+                </div>
               </div>
 
               {/* About Dropdown */}
@@ -237,9 +261,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onMouseEnter={() => setIsAboutOpen(true)}
                 onMouseLeave={() => setIsAboutOpen(false)}
               >
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about-company')}
+                <a
+                  href={buildHref('about-company')}
+                  onClick={(e) => handleSpaNav(e, 'about-company')}
                   className={`px-3 py-1.5 rounded-md flex items-center gap-1 transition-colors cursor-pointer ${
                     isAboutActive
                       ? 'bg-blue-600 text-white shadow-sm'
@@ -249,63 +273,63 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <Info className="w-3.5 h-3.5" />
                   <span>{nav.about}</span>
                   <ChevronDown className="w-3 h-3 text-slate-400" />
-                </button>
-                {isAboutOpen && (
-                  <div className="absolute left-0 top-full pt-1.5 z-50">
-                    <div className="w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-2 animate-fadeIn text-slate-200">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onNavigate('about-company');
-                          setIsAboutOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
-                      >
-                        <span className="font-bold text-white">{nav.aboutCompany}</span>
-                        <span className="text-[10px] text-slate-400">{nav.aboutCompanySub}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onNavigate('about-founder');
-                          setIsAboutOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
-                      >
-                        <span className="font-bold text-amber-400">{nav.founder}</span>
-                        <span className="text-[10px] text-slate-400">{nav.founderSub}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onNavigate('about-directors');
-                          setIsAboutOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
-                      >
-                        <span className="font-bold text-white">{nav.directors}</span>
-                        <span className="text-[10px] text-slate-400">{nav.directorsSub}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onNavigate('how-to-engage');
-                          setIsAboutOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col border-t border-slate-800 cursor-pointer"
-                      >
-                        <span className="font-bold text-emerald-400">{nav.howToEngage}</span>
-                        <span className="text-[10px] text-slate-400">{nav.howToEngageSub}</span>
-                      </button>
-                    </div>
+                </a>
+                <div
+                  className={`absolute left-0 top-full pt-1.5 z-50 transition-opacity duration-150 ${
+                    isAboutOpen
+                      ? 'opacity-100 pointer-events-auto visible'
+                      : 'opacity-0 pointer-events-none invisible'
+                  }`}
+                >
+                  <div className="w-64 bg-slate-900 border border-slate-700 rounded-lg shadow-xl py-2 text-slate-200">
+                    <a
+                      href={buildHref('about-company')}
+                      onClick={(e) =>
+                        handleSpaNav(e, 'about-company', undefined, () => setIsAboutOpen(false))
+                      }
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
+                    >
+                      <span className="font-bold text-white">{nav.aboutCompany}</span>
+                      <span className="text-[10px] text-slate-400">{nav.aboutCompanySub}</span>
+                    </a>
+                    <a
+                      href={buildHref('about-founder')}
+                      onClick={(e) =>
+                        handleSpaNav(e, 'about-founder', undefined, () => setIsAboutOpen(false))
+                      }
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
+                    >
+                      <span className="font-bold text-amber-400">{nav.founder}</span>
+                      <span className="text-[10px] text-slate-400">{nav.founderSub}</span>
+                    </a>
+                    <a
+                      href={buildHref('about-directors')}
+                      onClick={(e) =>
+                        handleSpaNav(e, 'about-directors', undefined, () => setIsAboutOpen(false))
+                      }
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col cursor-pointer"
+                    >
+                      <span className="font-bold text-white">{nav.directors}</span>
+                      <span className="text-[10px] text-slate-400">{nav.directorsSub}</span>
+                    </a>
+                    <a
+                      href={buildHref('how-to-engage')}
+                      onClick={(e) =>
+                        handleSpaNav(e, 'how-to-engage', undefined, () => setIsAboutOpen(false))
+                      }
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-slate-800 flex flex-col border-t border-slate-800 cursor-pointer"
+                    >
+                      <span className="font-bold text-emerald-400">{nav.howToEngage}</span>
+                      <span className="text-[10px] text-slate-400">{nav.howToEngageSub}</span>
+                    </a>
                   </div>
-                )}
+                </div>
               </div>
 
               {/* Careers */}
-              <button
-                type="button"
-                onClick={() => onNavigate('careers')}
+              <a
+                href={buildHref('careers')}
+                onClick={(e) => handleSpaNav(e, 'careers')}
                 className={`px-3 py-1.5 rounded-md flex items-center gap-1 transition-colors cursor-pointer ${
                   currentView === 'careers'
                     ? 'bg-blue-600 text-white shadow-sm'
@@ -314,13 +338,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>{nav.careers}</span>
-              </button>
+              </a>
 
-              {/* Contact Us — Direct navigation to /contact page (Contact Form at TOP!) */}
-              <button
-                type="button"
+              {/* Contact Us — Direct navigation to /contact/ page */}
+              <a
+                href={buildHref('contact')}
                 data-testid="nav-contact-btn"
-                onClick={() => onNavigate('contact')}
+                onClick={(e) => handleSpaNav(e, 'contact')}
                 className={`px-3 py-1.5 rounded-md flex items-center gap-1 transition-colors cursor-pointer ${
                   currentView === 'contact'
                     ? 'bg-blue-600 text-white shadow-sm'
@@ -329,7 +353,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>{nav.contact}</span>
-              </button>
+              </a>
 
               {/* Quick Request Service Modal Trigger */}
               <button
@@ -373,98 +397,82 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* 4. Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
         <div className="lg:hidden bg-slate-900 border-b border-slate-800 p-4 space-y-2 animate-fadeIn text-sm text-slate-200">
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('home');
-              setIsMobileMenuOpen(false);
-            }}
-            className={`w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
+          <a
+            href={buildHref('home')}
+            onClick={(e) => handleSpaNav(e, 'home', undefined, () => setIsMobileMenuOpen(false))}
+            className={`block w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
               currentView === 'home' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-slate-800'
             }`}
           >
             {nav.home}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('sectors');
-              setIsMobileMenuOpen(false);
-            }}
-            className={`w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
+          </a>
+          <a
+            href={buildHref('sectors')}
+            onClick={(e) => handleSpaNav(e, 'sectors', undefined, () => setIsMobileMenuOpen(false))}
+            className={`block w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
               currentView === 'sectors' || currentView === 'sector-detail'
                 ? 'bg-blue-600 text-white font-bold'
                 : 'hover:bg-slate-800'
             }`}
           >
             {nav.sectorsServices}
-          </button>
+          </a>
           <div className="pl-2 space-y-1 border-l-2 border-slate-700 ml-2">
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('about-company');
-                setIsMobileMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 cursor-pointer"
+            <a
+              href={buildHref('about-company')}
+              onClick={(e) =>
+                handleSpaNav(e, 'about-company', undefined, () => setIsMobileMenuOpen(false))
+              }
+              className="block w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 cursor-pointer"
             >
               {nav.aboutCompany}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('about-founder');
-                setIsMobileMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-amber-300 font-semibold cursor-pointer"
+            </a>
+            <a
+              href={buildHref('about-founder')}
+              onClick={(e) =>
+                handleSpaNav(e, 'about-founder', undefined, () => setIsMobileMenuOpen(false))
+              }
+              className="block w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-amber-300 font-semibold cursor-pointer"
             >
               {nav.founder}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('about-directors');
-                setIsMobileMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 cursor-pointer"
+            </a>
+            <a
+              href={buildHref('about-directors')}
+              onClick={(e) =>
+                handleSpaNav(e, 'about-directors', undefined, () => setIsMobileMenuOpen(false))
+              }
+              className="block w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 cursor-pointer"
             >
               {nav.directors}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('how-to-engage');
-                setIsMobileMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-emerald-300 font-semibold cursor-pointer"
+            </a>
+            <a
+              href={buildHref('how-to-engage')}
+              onClick={(e) =>
+                handleSpaNav(e, 'how-to-engage', undefined, () => setIsMobileMenuOpen(false))
+              }
+              className="block w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-emerald-300 font-semibold cursor-pointer"
             >
               {nav.howToEngage}
-            </button>
+            </a>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('careers');
-              setIsMobileMenuOpen(false);
-            }}
-            className={`w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
+          <a
+            href={buildHref('careers')}
+            onClick={(e) => handleSpaNav(e, 'careers', undefined, () => setIsMobileMenuOpen(false))}
+            className={`block w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
               currentView === 'careers' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-slate-800'
             }`}
           >
             {nav.careers}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('contact');
-              setIsMobileMenuOpen(false);
-            }}
-            className={`w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
+          </a>
+          <a
+            href={buildHref('contact')}
+            onClick={(e) => handleSpaNav(e, 'contact', undefined, () => setIsMobileMenuOpen(false))}
+            className={`block w-full text-left px-3 py-2 rounded-lg cursor-pointer ${
               currentView === 'contact' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-slate-800'
             }`}
           >
             {nav.contact}
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => {

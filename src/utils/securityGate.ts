@@ -44,7 +44,7 @@ export type SecurityGateStage = 0 | 2 | 3 | 4;
  * link previews index 100% of the live JIGSY INDIA corporate content immediately.
  */
 const VERIFIED_SEARCH_CRAWLER_PATTERN =
-  /googlebot|google-inspectiontool|adsbot-google|mediapartners-google|bingbot|bingpreview|msnbot|slurp|duckduckbot|baiduspider|yandex(bot|images|mobilebot)?|applebot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|slackbot|petalbot|qwantify|seznambot|yeti|sogou|exabot/i;
+  /googlebot|google-inspectiontool|googleother|storebot-google|google-extended|adsbot-google|mediapartners-google|apis-google|feedfetcher-google|bingbot|bingpreview|adidxbot|msnbot|slurp|duckduckbot|baiduspider|yandex(bot|images|mobilebot)?|applebot(-extended)?|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|slackbot|petalbot|qwantify|seznambot|yeti|sogou|exabot|oai-searchbot|gptbot|perplexitybot/i;
 
 export function isSearchEngineCrawler(userAgent: string = ''): boolean {
   return VERIFIED_SEARCH_CRAWLER_PATTERN.test(userAgent || '');

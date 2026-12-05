@@ -1,32 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
-    <title>JIGSY INDIA | Jigyasu Integrated Global Services Private Limited</title>
-    <script>
-      (function () {
-        var host = (window.location.hostname || '').toLowerCase();
-        var path = window.location.pathname || '/';
-        var isGithubProjectHost = host.endsWith('.github.io');
-        var basePrefix = '/';
-        var routePath = path;
-
-        if (isGithubProjectHost) {
-          var segments = path.split('/').filter(Boolean);
-          if (segments.length > 0) {
-            basePrefix = '/' + segments[0] + '/';
-            routePath = '/' + segments.slice(1).join('/');
-          }
-        }
-
-        var existingParams = new URLSearchParams(window.location.search || '');
-        existingParams.set('route', routePath || '/');
-        var target = basePrefix + '?' + existingParams.toString() + (window.location.hash || '');
-        window.location.replace(target);
-      })();
-    </script>
+    <title>404 — Page Not Found | JIGSY INDIA (Jigyasu Integrated Global Services Private Limited)</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/aistudio/opt/company_logo-96.png" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+      .card {
+        max-width: 640px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 1.5rem;
+        padding: 2.25rem 2rem;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      }
+      .seal {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        margin: 0 auto 1rem;
+        display: block;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.3rem 0.85rem;
+        border-radius: 9999px;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        color: #fbbf24;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 0.9rem;
+      }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-size: 1.65rem;
+        color: #ffffff;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 1.5rem;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1rem;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.85rem;
+        background: rgba(30, 41, 59, 0.9);
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        transition: all 0.2s ease;
+      }
+      .links a.primary {
+        background: #2563eb;
+        border-color: #3b82f6;
+        color: #ffffff;
+      }
+      .links a:hover {
+        border-color: #fbbf24;
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+      .meta {
+        font-size: 0.75rem;
+        color: #64748b;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        padding-top: 1rem;
+      }
+      .meta a { color: #60a5fa; text-decoration: none; }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main class="card">
+      <img
+        src="/assets/aistudio/opt/company_logo-144.png"
+        alt="JIGSY INDIA Official Seal"
+        class="seal"
+        width="72"
+        height="72"
+      />
+      <div class="badge">HTTP 404 · Resource Not Found</div>
+      <h1>The requested page could not be found</h1>
+      <p>
+        The link you followed may have moved or is no longer active on
+        <strong>JIGSY INDIA</strong> (Jigyasu Integrated Global Services Private Limited).
+        Use the official directory below to continue exploring our corporate portal.
+      </p>
+      <nav class="links" aria-label="JIGSY INDIA Official Directory">
+        <a class="primary" href="/">JIGSY INDIA Home</a>
+        <a href="/sectors/">All 6 Sectors &amp; Services</a>
+        <a href="/about/company/">About Company</a>
+        <a href="/about/founder/">Founder — Jigyasu Vatsa</a>
+        <a href="/about/directors/">Board of Directors</a>
+        <a href="/contact/">Contact &amp; Proposals</a>
+      </nav>
+      <div class="meta">
+        JIGYASU INTEGRATED GLOBAL SERVICES PRIVATE LIMITED · CIN: U62099BR2025PTC078592 ·
+        <a href="mailto:jigsy25@gmail.com">jigsy25@gmail.com</a>
+      </div>
+    </main>
+  </body>
 </html>

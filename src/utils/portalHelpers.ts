@@ -208,39 +208,39 @@ export function getPathForView(
   let relativePath: string;
   switch (view) {
     case 'youth-portal':
-      relativePath = '/sectors/youth';
+      relativePath = '/sectors/youth/';
       break;
     case 'careers':
-      relativePath = '/careers';
+      relativePath = '/careers/';
       break;
     case 'sectors':
-      relativePath = '/sectors';
+      relativePath = '/sectors/';
       break;
     case 'sector-detail':
-      relativePath = `/sectors/${sectorSlug || 'tech'}`;
+      relativePath = `/sectors/${sectorSlug || 'tech'}/`;
       break;
     case 'about':
     case 'about-company':
-      relativePath = '/about/company';
+      relativePath = '/about/company/';
       break;
     case 'about-founder':
-      relativePath = '/about/founder';
+      relativePath = '/about/founder/';
       break;
     case 'about-directors':
-      relativePath = '/about/directors';
+      relativePath = '/about/directors/';
       break;
     case 'how-to-engage':
     case 'how-to-join':
-      relativePath = '/engage';
+      relativePath = '/engage/';
       break;
     case 'contact':
-      relativePath = '/contact';
+      relativePath = '/contact/';
       break;
     case 'verification':
-      relativePath = '/verification';
+      relativePath = '/verification/';
       break;
     default:
-      relativePath = onInternshipHost ? '/home' : '/';
+      relativePath = onInternshipHost ? '/home/' : '/';
       break;
   }
 

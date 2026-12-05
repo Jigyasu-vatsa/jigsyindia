@@ -7,7 +7,7 @@
   <!-- Home: JIGSY INDIA — Jigyasu Integrated Global Services Private Limited -->
   <url>
     <loc>https://jigsy.in/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://jigsy.in/" />
@@ -22,8 +22,8 @@
 
   <!-- About Company -->
   <url>
-    <loc>https://jigsy.in/about/company</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/about/company/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -34,8 +34,8 @@
 
   <!-- Founder — Mr. Jigyasu Vatsa -->
   <url>
-    <loc>https://jigsy.in/about/founder</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/about/founder/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -47,8 +47,8 @@
 
   <!-- Board of Directors -->
   <url>
-    <loc>https://jigsy.in/about/directors</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/about/directors/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -63,80 +63,80 @@
 
   <!-- All 6 Corporate Sectors & Services Overview -->
   <url>
-    <loc>https://jigsy.in/sectors</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <!-- Sector 1: JIGSY Tech -->
   <url>
-    <loc>https://jigsy.in/sectors/tech</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/tech/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Sector 2: JIGSY Consult -->
   <url>
-    <loc>https://jigsy.in/sectors/consult</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/consult/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Sector 3: JIGSY R&D -->
   <url>
-    <loc>https://jigsy.in/sectors/rd</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/rd/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Sector 4: JIGSY DigiTech -->
   <url>
-    <loc>https://jigsy.in/sectors/digitech</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/digitech/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Sector 5: JIGSY EduTech -->
   <url>
-    <loc>https://jigsy.in/sectors/edutech</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/edutech/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Sector 6: JIGSY Youth -->
   <url>
-    <loc>https://jigsy.in/sectors/youth</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/sectors/youth/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <!-- How to Engage & Collaborate -->
   <url>
-    <loc>https://jigsy.in/engage</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/engage/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <!-- Careers & Talent Pool -->
   <url>
-    <loc>https://jigsy.in/careers</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/careers/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <!-- Official Contact & Service Request Desk -->
   <url>
-    <loc>https://jigsy.in/contact</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://jigsy.in/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>

@@ -27,6 +27,7 @@ import {
   isHoneypotTriggered,
 } from './securityGate';
 import { BRAND_KEYWORDS, getSeoMetadataForView } from './seoManager';
+import { CANONICAL_SITEMAP_ROUTES, STATIC_ROUTES, renderStaticHtmlForRoute } from './staticRoutes';
 
 test('captcha generator creates 5-character alphanumeric uppercase code', () => {
   const challenge = generateCaptcha();
@@ -52,7 +53,7 @@ test('resolveRouteFromLocation routes /internships and youth aliases cleanly to 
     sectorSlug: 'youth',
   });
   assert.deepEqual(resolveRouteFromLocation('/home', '', '', 'internship.jigsy.in'), { view: 'home' });
-  assert.equal(getPathForView('home', undefined, 'internship.jigsy.in'), '/home');
+  assert.equal(getPathForView('home', undefined, 'internship.jigsy.in'), '/home/');
 
   assert.deepEqual(resolveRouteFromLocation('/internships', '', ''), {
     view: 'sector-detail',
@@ -70,9 +71,9 @@ test('resolveRouteFromLocation routes /internships and youth aliases cleanly to 
     view: 'sector-detail',
     sectorSlug: 'youth',
   });
-  assert.deepEqual(resolveRouteFromLocation('/sectors/rd', '', ''), { view: 'sector-detail', sectorSlug: 'rd' });
+  assert.deepEqual(resolveRouteFromLocation('/sectors/rd/', '', ''), { view: 'sector-detail', sectorSlug: 'rd' });
   assert.deepEqual(resolveRouteFromLocation('/', '', ''), { view: 'home' });
-  assert.equal(getPathForView('sector-detail', 'youth'), '/sectors/youth');
+  assert.equal(getPathForView('sector-detail', 'youth'), '/sectors/youth/');
 });
 
 test('resolveAssetUrl handles root custom domain and GitHub Pages repository subpaths', () => {
@@ -86,34 +87,34 @@ test('getRepoBasePath and routing support GitHub Pages project URLs (*.github.io
   assert.equal(getRepoBasePath('/jigsy-website/sectors/edutech', 'jigsy-india.github.io', '/'), '/jigsy-website');
   assert.equal(getRepoBasePath('/sectors/edutech', 'jigsy.in', '/'), '');
   assert.deepEqual(
-    resolveRouteFromLocation('/jigsy-website/sectors/edutech', '', '', 'jigsy-india.github.io', '/'),
+    resolveRouteFromLocation('/jigsy-website/sectors/edutech/', '', '', 'jigsy-india.github.io', '/'),
     { view: 'sector-detail', sectorSlug: 'edutech' }
   );
   assert.deepEqual(
     resolveRouteFromLocation('/jigsy-website/', '', '?route=/internships', 'jigsy-india.github.io', '/'),
     { view: 'sector-detail', sectorSlug: 'youth' }
   );
-  assert.equal(getPathForView('sector-detail', 'edutech', 'jigsy-india.github.io', '/jigsy-website'), '/jigsy-website/sectors/edutech');
+  assert.equal(getPathForView('sector-detail', 'edutech', 'jigsy-india.github.io', '/jigsy-website'), '/jigsy-website/sectors/edutech/');
   assert.equal(getPathForView('home', undefined, 'jigsy-india.github.io', '/jigsy-website'), '/jigsy-website/');
 });
 
 test('resolveRouteFromLocation and getPathForView support separate About, Founder, Directors, and Engage routes', () => {
-  assert.deepEqual(resolveRouteFromLocation('/about/company', '', ''), { view: 'about-company' });
+  assert.deepEqual(resolveRouteFromLocation('/about/company/', '', ''), { view: 'about-company' });
   assert.deepEqual(resolveRouteFromLocation('/about', '', ''), { view: 'about-company' });
-  assert.deepEqual(resolveRouteFromLocation('/about/founder', '', ''), { view: 'about-founder' });
+  assert.deepEqual(resolveRouteFromLocation('/about/founder/', '', ''), { view: 'about-founder' });
   assert.deepEqual(resolveRouteFromLocation('/founder', '', ''), { view: 'about-founder' });
-  assert.deepEqual(resolveRouteFromLocation('/about/directors', '', ''), { view: 'about-directors' });
+  assert.deepEqual(resolveRouteFromLocation('/about/directors/', '', ''), { view: 'about-directors' });
   assert.deepEqual(resolveRouteFromLocation('/directors', '', ''), { view: 'about-directors' });
-  assert.deepEqual(resolveRouteFromLocation('/engage', '', ''), { view: 'how-to-engage' });
+  assert.deepEqual(resolveRouteFromLocation('/engage/', '', ''), { view: 'how-to-engage' });
   assert.deepEqual(
-    resolveRouteFromLocation('/jigsy-site/about/founder', '', '', 'jigsy-india.github.io', '/'),
+    resolveRouteFromLocation('/jigsy-site/about/founder/', '', '', 'jigsy-india.github.io', '/'),
     { view: 'about-founder' }
   );
 
-  assert.equal(getPathForView('about-company'), '/about/company');
-  assert.equal(getPathForView('about-founder'), '/about/founder');
-  assert.equal(getPathForView('about-directors'), '/about/directors');
-  assert.equal(getPathForView('how-to-engage'), '/engage');
+  assert.equal(getPathForView('about-company'), '/about/company/');
+  assert.equal(getPathForView('about-founder'), '/about/founder/');
+  assert.equal(getPathForView('about-directors'), '/about/directors/');
+  assert.equal(getPathForView('how-to-engage'), '/engage/');
 });
 
 test('JIGSY AI Assistant handles Founder, Directors, MoU proposals, Youth portal, context follow-ups, and speech sanitization', () => {
@@ -392,17 +393,46 @@ test('SEO manager covers every JIGSY / JIGS / JIGYASU legal brand variant and ge
   assert.ok(homeMeta.title.includes('Jigyasu Integrated Global Services Private Limited'));
 
   const founderMeta = getSeoMetadataForView('about-founder', undefined, 'hi', 'https://jigsy.in');
-  assert.equal(founderMeta.canonicalUrl, 'https://jigsy.in/about/founder');
+  assert.equal(founderMeta.canonicalUrl, 'https://jigsy.in/about/founder/');
   assert.equal(founderMeta.htmlLang, 'hi-IN');
   assert.ok(founderMeta.title.includes('Jigyasu Vatsa'));
   assert.equal(founderMeta.breadcrumbs.length, 3);
 
   const techMeta = getSeoMetadataForView('sector-detail', 'tech', 'en', 'https://jigsy.in');
-  assert.equal(techMeta.canonicalUrl, 'https://jigsy.in/sectors/tech');
+  assert.equal(techMeta.canonicalUrl, 'https://jigsy.in/sectors/tech/');
   assert.ok(techMeta.title.includes('JIGSY Tech'));
 
   const notFoundMeta = getSeoMetadataForView('not-found', undefined, 'en', 'https://jigsy.in');
   assert.equal(notFoundMeta.robots, 'noindex, follow');
+});
+
+test('Static GitHub Pages pre-renderer matches every sitemap.xml URL with HTTP 200 trailing-slash canonicals and zero-redirect 404.html', () => {
+  const rootDir = process.cwd();
+  const baseHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf-8');
+  const notFoundHtml = fs.readFileSync(path.join(rootDir, 'public/404.html'), 'utf-8');
+
+  // 404.html must return noindex without JS redirect (fixes GSC "Page with redirect" & Soft 404)
+  assert.ok(notFoundHtml.includes('noindex, follow'), '404.html must declare noindex, follow');
+  assert.ok(!notFoundHtml.includes('window.location.replace'), '404.html must not JS-redirect crawlers');
+
+  // Every <loc> in sitemap.xml must correspond to a static pre-rendered route with trailing slash
+  const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, CANONICAL_SITEMAP_ROUTES.length, 'sitemap.xml URL count must match CANONICAL_SITEMAP_ROUTES');
+
+  for (const route of CANONICAL_SITEMAP_ROUTES) {
+    const expectedUrl = route.dirPath ? `https://jigsy.in/${route.dirPath}/` : 'https://jigsy.in/';
+    assert.ok(locs.includes(expectedUrl), `Missing canonical URL in sitemap.xml: ${expectedUrl}`);
+
+    const rendered = renderStaticHtmlForRoute(baseHtml, route, '/');
+    assert.ok(rendered.includes(`<link rel="canonical" href="${expectedUrl}" />`), `Canonical mismatch for ${expectedUrl}`);
+    assert.ok(rendered.includes('index, follow'), `Robots indexable directive missing for ${expectedUrl}`);
+    assert.ok(!rendered.includes('href="./assets/'), `Relative favicon path would break in nested route ${expectedUrl}`);
+    assert.ok(!rendered.includes('<div id="root"></div>'), `Pre-rendered semantic HTML missing in #root for ${expectedUrl}`);
+    assert.ok(rendered.includes('jigsy-dynamic-breadcrumb-ld'), `BreadcrumbList JSON-LD missing for ${expectedUrl}`);
+  }
+
+  assert.ok(STATIC_ROUTES.length >= CANONICAL_SITEMAP_ROUTES.length + 4, 'Expected alias routes pre-rendered too');
 });
 
 test('All active corporate images, Lanczos variants, and SEO/GitHub Pages files exist cleanly on disk', () => {

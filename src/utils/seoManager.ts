@@ -128,7 +128,7 @@ export function getSeoMetadataForView(
       title: 'About JIGSY INDIA | Jigyasu Integrated Global Services Private Limited (Pvt Ltd)',
       description:
         'Official corporate profile of Jigyasu Integrated Global Services Private Limited (JIGSY / JIGS / JIGYASU Pvt Ltd). MCA CIN U62099BR2025PTC078592, DPIIT Startup India DIPP228528, Darbhanga, Bihar.',
-      path: '/about/company',
+      path: '/about/company/',
       extraKeywords: [
         'About JIGSY INDIA',
         'About Jigyasu Integrated Global Services Private Limited',
@@ -136,7 +136,7 @@ export function getSeoMetadataForView(
       ],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'About Company', url: `${baseOrigin}/about/company` },
+        { name: 'About Company', url: `${baseOrigin}/about/company/` },
       ],
     });
   }
@@ -146,7 +146,7 @@ export function getSeoMetadataForView(
       title: 'Founder Mr. Jigyasu Vatsa | JIGSY INDIA (Jigyasu Integrated Global Services Pvt Ltd)',
       description:
         'Official profile of Mr. Jigyasu Vatsa (M.Tech CSE, MBA, Researcher) — Founder & Chairperson of JIGSY INDIA (Jigyasu Integrated Global Services Private Limited), author of Mastering DSA Without Fear.',
-      path: '/about/founder',
+      path: '/about/founder/',
       extraKeywords: [
         'Jigyasu Vatsa',
         'Founder of JIGSY INDIA',
@@ -156,8 +156,8 @@ export function getSeoMetadataForView(
       ],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'About Company', url: `${baseOrigin}/about/company` },
-        { name: 'Founder — Mr. Jigyasu Vatsa', url: `${baseOrigin}/about/founder` },
+        { name: 'About Company', url: `${baseOrigin}/about/company/` },
+        { name: 'Founder — Mr. Jigyasu Vatsa', url: `${baseOrigin}/about/founder/` },
       ],
     });
   }
@@ -167,7 +167,7 @@ export function getSeoMetadataForView(
       title: 'Board of Directors | JIGSY INDIA — Jigyasu Integrated Global Services Private Limited',
       description:
         'Meet the Board of Directors of Jigyasu Integrated Global Services Private Limited (JIGSY INDIA): Mr. Subhash Chandra Jha and Mr. Jigyasu Vatsa.',
-      path: '/about/directors',
+      path: '/about/directors/',
       extraKeywords: [
         'JIGSY INDIA Directors',
         'Subhash Chandra Jha JIGSY',
@@ -176,8 +176,8 @@ export function getSeoMetadataForView(
       ],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'About Company', url: `${baseOrigin}/about/company` },
-        { name: 'Board of Directors', url: `${baseOrigin}/about/directors` },
+        { name: 'About Company', url: `${baseOrigin}/about/company/` },
+        { name: 'Board of Directors', url: `${baseOrigin}/about/directors/` },
       ],
     });
   }
@@ -187,7 +187,7 @@ export function getSeoMetadataForView(
       title: 'Corporate Sectors & Services | JIGSY INDIA (Jigyasu Integrated Global Services Pvt Ltd)',
       description:
         'Explore all 6 corporate divisions of JIGSY INDIA (Jigyasu Integrated Global Services Private Limited): JIGSY Tech, JIGSY Consult, JIGSY R&D, JIGSY DigiTech, JIGSY EduTech, and JIGSY Youth.',
-      path: '/sectors',
+      path: '/sectors/',
       extraKeywords: [
         'JIGSY Services',
         'JIGSY INDIA Sectors',
@@ -195,7 +195,7 @@ export function getSeoMetadataForView(
       ],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'Sectors & Services', url: `${baseOrigin}/sectors` },
+        { name: 'Sectors & Services', url: `${baseOrigin}/sectors/` },
       ],
     });
   }
@@ -206,12 +206,12 @@ export function getSeoMetadataForView(
     return makeMeta({
       title: `${sector.name} | JIGSY INDIA — Jigyasu Integrated Global Services Private Limited`,
       description: `${sector.name} by Jigyasu Integrated Global Services Private Limited (JIGSY INDIA / JIGS Pvt Ltd): ${sector.shortDescription.en}`,
-      path: `/sectors/${sector.slug}`,
+      path: `/sectors/${sector.slug}/`,
       extraKeywords: [sector.name, `${sector.name} JIGSY INDIA`, ...serviceNames],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'Sectors & Services', url: `${baseOrigin}/sectors` },
-        { name: sector.name, url: `${baseOrigin}/sectors/${sector.slug}` },
+        { name: 'Sectors & Services', url: `${baseOrigin}/sectors/` },
+        { name: sector.name, url: `${baseOrigin}/sectors/${sector.slug}/` },
       ],
     });
   }
@@ -221,11 +221,11 @@ export function getSeoMetadataForView(
       title: 'How to Engage & Collaborate | JIGSY INDIA (Jigyasu Integrated Global Services Pvt Ltd)',
       description:
         'Partner with Jigyasu Integrated Global Services Private Limited (JIGSY INDIA) for enterprise software, institutional MoUs, R&D collaborations, consultancy, and campus incubation.',
-      path: '/engage',
+      path: '/engage/',
       extraKeywords: ['Collaborate with JIGSY INDIA', 'JIGSY MoU', 'JIGSY Partnership'],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'How to Engage', url: `${baseOrigin}/engage` },
+        { name: 'How to Engage', url: `${baseOrigin}/engage/` },
       ],
     });
   }
@@ -235,11 +235,11 @@ export function getSeoMetadataForView(
       title: 'Careers & Talent Pool | JIGSY INDIA — Jigyasu Integrated Global Services Private Limited',
       description:
         'Explore careers and submit your professional profile to the talent pool of Jigyasu Integrated Global Services Private Limited (JIGSY INDIA / JIGS Pvt Ltd).',
-      path: '/careers',
+      path: '/careers/',
       extraKeywords: ['JIGSY INDIA Careers', 'Jigyasu Integrated Global Services Jobs'],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'Careers', url: `${baseOrigin}/careers` },
+        { name: 'Careers', url: `${baseOrigin}/careers/` },
       ],
     });
   }
@@ -249,11 +249,11 @@ export function getSeoMetadataForView(
       title: 'Contact JIGSY INDIA | Jigyasu Integrated Global Services Private Limited',
       description:
         'Submit service proposals, institutional MoUs, and corporate inquiries to Jigyasu Integrated Global Services Private Limited (JIGSY INDIA), Darbhanga, Bihar.',
-      path: '/contact',
+      path: '/contact/',
       extraKeywords: ['Contact JIGSY INDIA', 'JIGSY Email', 'jigsy25@gmail.com'],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'Contact Us', url: `${baseOrigin}/contact` },
+        { name: 'Contact Us', url: `${baseOrigin}/contact/` },
       ],
     });
   }
@@ -263,11 +263,12 @@ export function getSeoMetadataForView(
       title: 'JIGSY Youth Programs | JIGSY INDIA — Jigyasu Integrated Global Services Pvt Ltd',
       description:
         'JIGSY Youth skill empowerment and internship initiative by Jigyasu Integrated Global Services Private Limited (JIGSY INDIA). Dedicated portal hosted at youth.jigsy.in.',
-      path: '/internships',
+      path: '/sectors/youth/',
       extraKeywords: ['JIGSY Youth', 'youth.jigsy.in', 'JIGSY Internships'],
       breadcrumbs: [
         { name: 'JIGSY INDIA', url: `${baseOrigin}/` },
-        { name: 'JIGSY Youth', url: `${baseOrigin}/internships` },
+        { name: 'Sectors & Services', url: `${baseOrigin}/sectors/` },
+        { name: 'JIGSY Youth', url: `${baseOrigin}/sectors/youth/` },
       ],
     });
   }
@@ -277,7 +278,7 @@ export function getSeoMetadataForView(
       title: 'Page Notice | JIGSY INDIA — Jigyasu Integrated Global Services Private Limited',
       description:
         'Navigate back to the official corporate portal of JIGSY INDIA — Jigyasu Integrated Global Services Private Limited.',
-      path: view === 'verification' ? '/verification' : '/',
+      path: view === 'verification' ? '/verification/' : '/',
       robots: 'noindex, follow',
       breadcrumbs: [{ name: 'JIGSY INDIA', url: `${baseOrigin}/` }],
     });
